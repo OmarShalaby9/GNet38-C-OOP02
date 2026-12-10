@@ -111,6 +111,53 @@
 
             #endregion
 
+            #region International Shipment
+
+            Console.WriteLine("\n--- Enter International Shipment Data ---");
+
+            Console.Write("Enter Tracking Code: ");
+            string internationalCode = Console.ReadLine();
+
+            Console.Write("Enter Description: ");
+            string internationalDescription = Console.ReadLine();
+
+            Console.Write("Enter Weight: ");
+            double internationalWeight = double.Parse(Console.ReadLine());
+
+            Console.Write("Enter Delivery Fee: ");
+            decimal internationalFee = decimal.Parse(Console.ReadLine());
+
+            Console.Write("Enter City: ");
+            string internationalCity = Console.ReadLine();
+
+            Console.Write("Enter Street: ");
+            string internationalStreet = Console.ReadLine();
+
+            Console.Write("Enter Building Number: ");
+            int internationalBuilding = int.Parse(Console.ReadLine());
+
+            Console.Write("Enter Destination Country: ");
+            string destinationCountry = Console.ReadLine();
+
+            Console.Write("Enter Customs Fee: ");
+            decimal customsFee = decimal.Parse(Console.ReadLine());
+
+            DeliveryAddress internationalAddress = new DeliveryAddress(
+                internationalCity,
+                internationalStreet,
+                internationalBuilding);
+
+            InternationalShipment international = new InternationalShipment(
+                internationalCode,
+                internationalDescription,
+                internationalWeight,
+                internationalFee,
+                internationalAddress,
+                destinationCountry,
+                customsFee);
+
+            #endregion
+
             #endregion
         }
     }
