@@ -69,6 +69,48 @@
                 standardAddress);
 
             #endregion
+
+            #region Express Shipment
+
+            Console.WriteLine("\n--- Enter Express Shipment Data ---");
+
+            Console.Write("Enter Tracking Code: ");
+            string expressCode = Console.ReadLine();
+
+            Console.Write("Enter Description: ");
+            string expressDescription = Console.ReadLine();
+
+            Console.Write("Enter Weight: ");
+            double expressWeight = double.Parse(Console.ReadLine());
+
+            Console.Write("Enter Delivery Fee: ");
+            decimal expressFee = decimal.Parse(Console.ReadLine());
+
+            Console.Write("Enter City: ");
+            string expressCity = Console.ReadLine();
+
+            Console.Write("Enter Street: ");
+            string expressStreet = Console.ReadLine();
+
+            Console.Write("Enter Building Number: ");
+            int expressBuilding = int.Parse(Console.ReadLine());
+
+            Console.Write("Enter Extra Fee: ");
+            decimal extraFee = decimal.Parse(Console.ReadLine());
+
+            DeliveryAddress expressAddress = new DeliveryAddress(
+                expressCity, expressStreet, expressBuilding);
+
+            ExpressShipment express = new ExpressShipment(
+                expressCode,
+                expressDescription,
+                expressWeight,
+                expressFee,
+                expressAddress,
+                extraFee);
+
+            #endregion
+
             #endregion
         }
     }
