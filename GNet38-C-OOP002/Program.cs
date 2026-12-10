@@ -32,6 +32,43 @@
             DeliveryCenter center = new DeliveryCenter(centerName);
 
             #endregion
+
+            #region Standard Shipment
+
+            Console.WriteLine("\n--- Enter Standard Shipment Data ---");
+
+            Console.Write("Enter Tracking Code: ");
+            string standardCode = Console.ReadLine();
+
+            Console.Write("Enter Description: ");
+            string standardDescription = Console.ReadLine();
+
+            Console.Write("Enter Weight: ");
+            double standardWeight = double.Parse(Console.ReadLine());
+
+            Console.Write("Enter Delivery Fee: ");
+            decimal standardFee = decimal.Parse(Console.ReadLine());
+
+            Console.Write("Enter City: ");
+            string standardCity = Console.ReadLine();
+
+            Console.Write("Enter Street: ");
+            string standardStreet = Console.ReadLine();
+
+            Console.Write("Enter Building Number: ");
+            int standardBuilding = int.Parse(Console.ReadLine());
+
+            DeliveryAddress standardAddress = new DeliveryAddress(
+                standardCity, standardStreet, standardBuilding);
+
+            StandardShipment standard = new StandardShipment(
+                standardCode,
+                standardDescription,
+                standardWeight,
+                standardFee,
+                standardAddress);
+
+            #endregion
             #endregion
         }
     }
