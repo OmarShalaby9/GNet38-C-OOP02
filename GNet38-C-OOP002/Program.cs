@@ -194,6 +194,27 @@
 
             #endregion
 
+            #region Search Shipment
+
+            Console.Write("\nEnter Tracking Code to Search: ");
+            string searchCode = Console.ReadLine();
+
+            Shipment foundShipment = center[searchCode];
+
+            if (foundShipment != null)
+            {
+                Console.WriteLine("\nShipment Found Successfully.");
+                Console.WriteLine("----------------------------------------");
+
+                foundShipment.PrintShipment();
+            }
+            else
+            {
+                Console.WriteLine("Shipment Not Found.");
+            }
+
+            #endregion
+
             #endregion
         }
     }
