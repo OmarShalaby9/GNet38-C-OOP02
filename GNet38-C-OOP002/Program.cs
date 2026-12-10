@@ -24,7 +24,14 @@
             #endregion
 
             #region Part2
+            #region Delivery Center
 
+            Console.Write("Enter Delivery Center Name: ");
+            string centerName = Console.ReadLine();
+
+            DeliveryCenter center = new DeliveryCenter(centerName);
+
+            #endregion
             #endregion
         }
     }

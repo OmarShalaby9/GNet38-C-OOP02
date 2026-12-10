@@ -8,9 +8,12 @@ namespace GNet38_C_OOP002
     {
         private Shipment[] shipments;
 
-        public DeliveryCenter()
+        public string CenterName { get; set; }
+
+        public DeliveryCenter(string centerName)
         {
-            shipments = new Shipment[10];
+            CenterName = centerName;
+            shipments = new Shipment[20];
         }
 
         public Shipment this[int index]
@@ -40,7 +43,8 @@ namespace GNet38_C_OOP002
             {
                 foreach (Shipment shipment in shipments)
                 {
-                    if (shipment.TrackingCode == trackingCode)
+                    if (shipment != null &&
+                        shipment.TrackingCode == trackingCode)
                     {
                         return shipment;
                     }
@@ -52,11 +56,29 @@ namespace GNet38_C_OOP002
 
         public bool AddShipment(Shipment shipment)
         {
+            if (shipment == null)
+                return false;
+
             for (int i = 0; i < shipments.Length; i++)
             {
-                if (string.IsNullOrWhiteSpace(shipments[i].TrackingCode))
+                if (shipments[i] == null)
                 {
                     shipments[i] = shipment;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public bool RemoveShipment(string trackingCode)
+        {
+            for (int i = 0; i < shipments.Length; i++)
+            {
+                if (shipments[i] != null &&
+                    shipments[i].TrackingCode == trackingCode)
+                {
+                    shipments[i] = null;
                     return true;
                 }
             }

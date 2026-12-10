@@ -93,7 +93,7 @@ namespace GNet38_C_OOP002
             }
         }
 
-        public void PrintShipment()
+        public virtual void PrintShipment()
         {
 
 
@@ -121,6 +121,14 @@ namespace GNet38_C_OOP002
             : base(trackingCode, description, weight,
                    deliveryFee, destination)
         {
+        }
+        public override void PrintShipment()
+        {
+            Console.WriteLine("Standard Shipment\n");
+
+            base.PrintShipment();
+
+            Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
         }
     }
 
@@ -159,7 +167,16 @@ namespace GNet38_C_OOP002
                        + ExtraFee;
             }
         }
-       }
+        public override void PrintShipment()
+        {
+            Console.WriteLine("Express Shipment\n");
+
+            base.PrintShipment();
+
+            Console.WriteLine($"Extra Fee     : {ExtraFee} EGP");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
+        }
+    }
     internal class InternationalShipment : Shipment
     {
         private string destinationCountry = "Unknown";
@@ -207,6 +224,16 @@ namespace GNet38_C_OOP002
                 return DeliveryFee + ((decimal)Weight * 5m)
                        + CustomsFee;
             }
+        }
+        public override void PrintShipment()
+        {
+            Console.WriteLine("International Shipment\n");
+
+            base.PrintShipment();
+
+            Console.WriteLine($"Destination Country : {DestinationCountry}");
+            Console.WriteLine($"Customs Fee         : {CustomsFee} EGP");
+            Console.WriteLine($"Estimated Cost      : {EstimatedCost} EGP");
         }
     }    
 
