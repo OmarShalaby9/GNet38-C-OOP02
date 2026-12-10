@@ -230,6 +230,28 @@
             }
 
             #endregion
+
+            #region Print Remaining Shipments
+
+            Console.WriteLine();
+            Console.WriteLine("========================================");
+            Console.WriteLine("Remaining Shipments");
+            Console.WriteLine($"Delivery Center : {center.CenterName}");
+            Console.WriteLine("========================================");
+
+            for (int i = 0; i < 20; i++)
+            {
+                if (center[i] != null)
+                {
+                    center[i].PrintShipment();
+
+                    Console.WriteLine();
+                    Console.WriteLine("----------------------------------------");
+                    Console.WriteLine();
+                }
+            }
+
+            #endregion
             #endregion
         }
     }
