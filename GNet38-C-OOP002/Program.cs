@@ -158,6 +158,21 @@
 
             #endregion
 
+            #region Add Shipments
+
+            Console.WriteLine();
+
+            if (center.AddShipment(standard))
+                Console.WriteLine("Shipment Added Successfully.");
+
+            if (center.AddShipment(express))
+                Console.WriteLine("Shipment Added Successfully.");
+
+            if (center.AddShipment(international))
+                Console.WriteLine("Shipment Added Successfully.");
+
+            #endregion
+
             #endregion
         }
     }
