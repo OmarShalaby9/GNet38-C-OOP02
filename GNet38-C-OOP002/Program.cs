@@ -215,6 +215,21 @@
 
             #endregion
 
+            #region Remove Shipment
+
+            Console.Write("\nEnter Tracking Code to Remove: ");
+            string removeCode = Console.ReadLine();
+
+            if (center.RemoveShipment(removeCode))
+            {
+                Console.WriteLine("Shipment Removed Successfully.");
+            }
+            else
+            {
+                Console.WriteLine("Shipment Not Found.");
+            }
+
+            #endregion
             #endregion
         }
     }
