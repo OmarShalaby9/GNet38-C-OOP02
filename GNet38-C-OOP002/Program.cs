@@ -22,6 +22,10 @@
             // d) Why is inheritance better than duplicating the same code in multiple classes?
             // Inheritance allows code reusability and reduces redundancy, making the code easier.
             #endregion
+
+            #region Part2
+
+            #endregion
         }
     }
 }
